@@ -15,6 +15,58 @@ const REG = {
   Mouth: [61,146,91,181,84,314,405,321,375,291,409,270,269,267,37,39,40,185,78,95,88,178,87,317,402,318,324,308,415,310,311,312,82,81,80,191],
   Jaw: [338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109]
 };
+const CANON=[0.00,-3.41,5.98,0.00,-1.13,7.48,0.00,-2.09,6.06,-0.46,0.96,6.63,0.00,-0.46,7.59,0.00,0.37,7.24,0.00,2.47,5.79,-4.25,2.58,3.28,0.00,4.02,5.28,0.00,4.89,5.39,0.00,8.26,4.48,0.00,-3.71,5.86,0.00,-3.92,5.57,0.00,-3.99,5.22,0.00,-4.54,5.40,0.00,-4.75,5.53,0.00,-5.02,5.60,0.00,-5.37,5.54,0.00,-6.15,5.07,0.00,-1.50,7.11,-0.42,-1.47,6.45,-7.09,5.43,0.10,-2.63,2.04,3.85,-3.20,1.99,3.80,-3.78,2.04,3.65,-4.47,2.42,3.16,-2.16,2.19,3.85,-3.21,3.22,4.12,-2.67,3.21,4.09,-3.75,3.17,3.97,-4.16,3.06,3.72,-5.06,1.93,2.78,-2.27,-7.43,4.39,-4.45,2.66,3.17,-7.21,2.26,0.07,-5.80,2.35,2.20,-2.84,-0.72,4.43,-0.71,-3.33,5.88,-0.61,-3.92,5.44,-1.43,-3.50,5.50,-1.91,-3.80,5.03,-1.13,-3.97,5.19,-1.56,-4.08,4.84,-2.65,-5.00,4.19,-0.43,-1.09,7.36,-0.50,-0.48,7.44,-5.25,3.88,3.36,-1.72,0.97,4.56,-1.61,-0.94,5.81,-1.65,-0.61,5.58,-4.77,-0.70,3.53,-0.48,0.30,7.10,-3.73,4.51,4.55,-4.59,4.30,4.05,-6.28,6.62,1.43,-1.22,4.14,5.11,-2.19,3.10,4.00,-3.10,-4.35,4.10,-6.72,-4.79,-1.75,-1.19,-1.31,5.74,-0.73,-1.59,5.83,-2.46,-4.34,4.28,-2.20,-4.30,4.16,-4.99,4.80,3.75,-1.59,-1.26,5.46,-2.64,4.52,4.92,-2.76,5.10,5.02,-3.52,8.01,3.73,-5.60,5.72,2.72,-3.06,6.57,4.53,-5.72,4.25,2.83,-6.37,4.79,1.59,-0.67,-3.69,5.74,-1.26,-3.79,5.42,-1.73,-3.95,5.00,-1.04,-1.46,5.66,-2.32,-4.33,4.26,-2.06,-4.48,4.52,-2.15,-4.28,4.04,-0.95,-1.04,6.51,-1.47,-4.04,4.60,-1.02,-3.99,4.93,-0.53,-3.99,5.14,-0.77,-6.10,4.99,-0.70,-5.29,5.45,-0.67,-4.95,5.51,-0.63,-4.70,5.45,-0.58,-4.52,5.34,-1.54,-4.42,4.75,-1.62,-4.48,4.81,-1.73,-4.62,4.85,-1.84,-4.83,4.82,-2.37,-3.11,4.87,-7.54,-1.05,-2.43,0.00,-1.72,6.60,-1.83,-4.40,4.40,-1.93,-4.41,4.50,-0.60,-2.01,5.87,-1.41,-1.71,5.24,-0.66,-1.82,5.86,-2.34,0.57,4.29,-3.33,0.10,4.11,-1.73,-0.92,5.27,-5.13,7.49,2.66,-4.54,6.32,3.68,-3.99,5.11,4.47,-2.17,-5.44,4.46,-1.40,5.01,5.32,-1.62,6.60,4.92,-1.89,8.24,4.27,-4.20,2.24,3.38,-5.73,1.41,2.43,-1.86,2.36,3.84,-4.99,3.07,3.08,-1.30,1.42,4.83,-1.31,-0.67,6.42,-6.47,0.94,1.69,-5.26,0.95,2.97,-4.43,0.72,3.52,-3.30,0.86,3.87,-2.43,1.13,4.04,-1.82,1.47,4.22,-0.56,2.31,5.57,-6.34,-0.53,1.88,-5.59,3.21,2.69,-0.24,-1.46,7.07,-1.61,0.34,4.90,-7.74,2.36,-2.01,-1.39,1.85,4.45,-1.79,-0.98,4.85,-4.67,2.66,3.08,-1.33,-0.28,6.10,-7.27,-2.89,-2.25,-1.86,2.59,3.76,-0.92,0.07,6.67,-5.00,-6.14,1.89,-5.09,-7.18,0.71,-7.16,-0.81,-0.07,-5.84,-5.25,0.92,-6.85,3.66,0.72,-2.41,-8.26,4.12,-0.18,-1.69,6.57,-2.10,-0.16,4.57,-6.41,2.24,1.56,-3.67,2.36,3.64,-3.18,2.29,3.78,-2.20,-4.60,4.48,-6.23,-1.94,1.66,-1.29,-9.30,4.09,-3.21,-8.53,2.80,-4.07,-7.99,1.93,0.00,6.55,5.03,0.00,-9.40,4.26,-2.72,2.32,3.78,-2.29,2.40,3.70,-2.00,2.50,3.69,-6.13,3.40,2.04,-2.29,2.89,3.78,-2.72,2.96,3.87,-3.18,2.96,3.88,-3.67,2.93,3.72,-4.02,2.86,3.48,-7.56,4.11,-0.99,-4.02,2.48,3.44,0.00,-2.52,5.93,-1.78,-2.68,5.21,-1.22,-1.18,5.95,-0.73,-2.54,5.82,0.00,3.27,5.24,-4.14,-7.00,2.67,-3.31,-7.66,3.38,-1.31,-8.64,4.70,-5.94,-6.22,-0.63,-2.00,2.74,3.74,-0.90,1.24,5.75,0.00,-8.77,4.89,-2.31,-8.97,3.61,-6.95,-2.44,-0.13,-1.10,-4.46,5.12,-1.18,-4.58,5.19,-1.26,-4.79,5.24,-1.33,-5.11,5.21,-1.55,-5.82,4.76,-1.95,-4.18,4.43,-2.12,-4.14,4.56,-2.29,-4.05,4.58,-2.85,-3.67,4.48,-5.28,-2.24,2.86,-0.95,1.91,5.20,-1.31,3.10,4.23,-1.78,2.86,3.88,-1.85,-4.10,4.25,-5.44,-4.03,2.11,-0.77,3.18,4.86,-1.94,-6.61,4.52,0.00,1.06,6.77,-0.52,1.58,6.15,0.00,1.73,6.32,-1.25,0.23,5.68,0.00,-7.94,5.18,0.00,-6.99,5.15,-1.00,-6.93,4.98,-3.29,-5.38,3.80,-2.31,-1.57,4.59,-2.68,-6.11,4.10,-3.83,-1.54,4.14,-2.96,-2.27,4.44,-4.39,-2.68,3.64,-1.22,-7.83,4.97,-1.54,-0.14,5.20,-3.88,-6.04,3.31,-3.08,-6.81,3.81,-3.75,-4.50,3.73,-6.09,-3.21,1.47,-4.59,-4.73,2.98,-6.58,-3.94,0.07,-3.49,-3.20,4.13,-1.26,0.80,5.31,-1.13,-0.93,6.54,-1.44,-1.14,5.91,-0.92,-0.53,7.00,-1.76,3.53,4.33,-2.63,3.71,4.36,-3.39,3.72,4.31,-4.08,3.68,4.08,-4.62,3.47,3.65,-5.17,2.54,2.67,-7.30,0.76,-0.05,-4.71,1.65,3.11,-4.07,1.48,3.48,-3.27,1.47,3.73,-2.53,1.62,3.87,-1.97,1.86,3.96,-1.58,2.10,4.08,-7.66,0.67,-2.44,-1.40,-1.34,5.63,-0.88,0.66,6.23,-0.77,-0.97,7.08,-0.46,-1.33,6.79,-0.75,-1.07,6.80,-1.24,-1.59,5.48,-0.39,-1.41,6.96,-0.32,-1.61,6.51,-1.64,2.56,3.86,-1.26,2.47,4.20,-1.03,2.38,4.62,-4.25,2.77,3.32,-4.53,2.91,3.34,0.46,0.96,6.63,4.25,2.58,3.28,0.42,-1.47,6.45,7.09,5.43,0.10,2.63,2.04,3.85,3.20,1.99,3.80,3.78,2.04,3.65,4.47,2.42,3.16,2.16,2.19,3.85,3.21,3.22,4.12,2.67,3.21,4.09,3.75,3.17,3.97,4.16,3.06,3.72,5.06,1.93,2.78,2.27,-7.43,4.39,4.45,2.66,3.17,7.21,2.26,0.07,5.80,2.35,2.20,2.84,-0.72,4.43,0.71,-3.33,5.88,0.61,-3.92,5.44,1.43,-3.50,5.50,1.91,-3.80,5.03,1.13,-3.97,5.19,1.56,-4.08,4.84,2.65,-5.00,4.19,0.43,-1.09,7.36,0.50,-0.48,7.44,5.25,3.88,3.36,1.72,0.97,4.56,1.61,-0.94,5.81,1.65,-0.61,5.58,4.77,-0.70,3.53,0.48,0.30,7.10,3.73,4.51,4.55,4.59,4.30,4.05,6.28,6.62,1.43,1.22,4.14,5.11,2.19,3.10,4.00,3.10,-4.35,4.10,6.72,-4.79,-1.75,1.19,-1.31,5.74,0.73,-1.59,5.83,2.46,-4.34,4.28,2.20,-4.30,4.16,4.99,4.80,3.75,1.59,-1.26,5.46,2.64,4.52,4.92,2.76,5.10,5.02,3.52,8.01,3.73,5.60,5.72,2.72,3.06,6.57,4.53,5.72,4.25,2.83,6.37,4.79,1.59,0.67,-3.69,5.74,1.26,-3.79,5.42,1.73,-3.95,5.00,1.04,-1.46,5.66,2.32,-4.33,4.26,2.06,-4.48,4.52,2.15,-4.28,4.04,0.95,-1.04,6.51,1.47,-4.04,4.60,1.02,-3.99,4.93,0.53,-3.99,5.14,0.77,-6.10,4.99,0.70,-5.29,5.45,0.67,-4.95,5.51,0.63,-4.70,5.45,0.58,-4.52,5.34,1.54,-4.42,4.75,1.62,-4.48,4.81,1.73,-4.62,4.85,1.84,-4.83,4.82,2.37,-3.11,4.87,7.54,-1.05,-2.43,1.83,-4.40,4.40,1.93,-4.41,4.50,0.60,-2.01,5.87,1.41,-1.71,5.24,0.66,-1.82,5.86,2.34,0.57,4.29,3.33,0.10,4.11,1.73,-0.92,5.27,5.13,7.49,2.66,4.54,6.32,3.68,3.99,5.11,4.47,2.17,-5.44,4.46,1.40,5.01,5.32,1.62,6.60,4.92,1.89,8.24,4.27,4.20,2.24,3.38,5.73,1.41,2.43,1.86,2.36,3.84,4.99,3.07,3.08,1.30,1.42,4.83,1.31,-0.67,6.42,6.47,0.94,1.69,5.26,0.95,2.97,4.43,0.72,3.52,3.30,0.86,3.87,2.43,1.13,4.04,1.82,1.47,4.22,0.56,2.31,5.57,6.34,-0.53,1.88,5.59,3.21,2.69,0.24,-1.46,7.07,1.61,0.34,4.90,7.74,2.36,-2.01,1.39,1.85,4.45,1.79,-0.98,4.85,4.67,2.66,3.08,1.33,-0.28,6.10,7.27,-2.89,-2.25,1.86,2.59,3.76,0.92,0.07,6.67,5.00,-6.14,1.89,5.09,-7.18,0.71,7.16,-0.81,-0.07,5.84,-5.25,0.92,6.85,3.66,0.72,2.41,-8.26,4.12,0.18,-1.69,6.57,2.10,-0.16,4.57,6.41,2.24,1.56,3.67,2.36,3.64,3.18,2.29,3.78,2.20,-4.60,4.48,6.23,-1.94,1.66,1.29,-9.30,4.09,3.21,-8.53,2.80,4.07,-7.99,1.93,2.72,2.32,3.78,2.29,2.40,3.70,2.00,2.50,3.69,6.13,3.40,2.04,2.29,2.89,3.78,2.72,2.96,3.87,3.18,2.96,3.88,3.67,2.93,3.72,4.02,2.86,3.48,7.56,4.11,-0.99,4.02,2.48,3.44,1.78,-2.68,5.21,1.22,-1.18,5.95,0.73,-2.54,5.82,4.14,-7.00,2.67,3.31,-7.66,3.38,1.31,-8.64,4.70,5.94,-6.22,-0.63,2.00,2.74,3.74,0.90,1.24,5.75,2.31,-8.97,3.61,6.95,-2.44,-0.13,1.10,-4.46,5.12,1.18,-4.58,5.19,1.26,-4.79,5.24,1.33,-5.11,5.21,1.55,-5.82,4.76,1.95,-4.18,4.43,2.12,-4.14,4.56,2.29,-4.05,4.58,2.85,-3.67,4.48,5.28,-2.24,2.86,0.95,1.91,5.20,1.31,3.10,4.23,1.78,2.86,3.88,1.85,-4.10,4.25,5.44,-4.03,2.11,0.77,3.18,4.86,1.94,-6.61,4.52,0.52,1.58,6.15,1.25,0.23,5.68,1.00,-6.93,4.98,3.29,-5.38,3.80,2.31,-1.57,4.59,2.68,-6.11,4.10,3.83,-1.54,4.14,2.96,-2.27,4.44,4.39,-2.68,3.64,1.22,-7.83,4.97,1.54,-0.14,5.20,3.88,-6.04,3.31,3.08,-6.81,3.81,3.75,-4.50,3.73,6.09,-3.21,1.47,4.59,-4.73,2.98,6.58,-3.94,0.07,3.49,-3.20,4.13,1.26,0.80,5.31,1.13,-0.93,6.54,1.44,-1.14,5.91,0.92,-0.53,7.00,1.76,3.53,4.33,2.63,3.71,4.36,3.39,3.72,4.31,4.08,3.68,4.08,4.62,3.47,3.65,5.17,2.54,2.67,7.30,0.76,-0.05,4.71,1.65,3.11,4.07,1.48,3.48,3.27,1.47,3.73,2.53,1.62,3.87,1.97,1.86,3.96,1.58,2.10,4.08,7.66,0.67,-2.44,1.40,-1.34,5.63,0.88,0.66,6.23,0.77,-0.97,7.08,0.46,-1.33,6.79,0.75,-1.07,6.80,1.24,-1.59,5.48,0.39,-1.41,6.96,0.32,-1.61,6.51,1.64,2.56,3.86,1.26,2.47,4.20,1.03,2.38,4.62,4.25,2.77,3.32,4.53,2.91,3.34];
+
+// Rotate the detected 3D landmarks onto MediaPipe's canonical face (Horn's quaternion method), so a slightly
+// turned or tilted head is measured as if facing the camera. Returns frontal [x, y] points, y down.
+function jacobi4(A) {
+  const a = A.map(r => r.slice()), v = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+  for (let sweep = 0; sweep < 50; sweep++) {
+    let off = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) off += a[i][j] * a[i][j];
+    if (off < 1e-18) break;
+    for (let p = 0; p < 4; p++) for (let q = p + 1; q < 4; q++) {
+      if (Math.abs(a[p][q]) < 1e-15) continue;
+      const th = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+      const t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < 4; k++) { const akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq; }
+      for (let k = 0; k < 4; k++) { const apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk; }
+      for (let k = 0; k < 4; k++) { const vkp = v[k][p], vkq = v[k][q]; v[k][p] = c * vkp - s * vkq; v[k][q] = s * vkp + c * vkq; }
+    }
+  }
+  let best = 0; for (let i = 1; i < 4; i++) if (a[i][i] > a[best][best]) best = i;
+  return [v[0][best], v[1][best], v[2][best], v[3][best]];
+}
+function frontalize(lm, w, h) {
+  const N = 468, Q = [], C = [];
+  for (let i = 0; i < N; i++) { Q.push([lm[i].x * w, -lm[i].y * h, -lm[i].z * w]); C.push([CANON[3 * i], CANON[3 * i + 1], CANON[3 * i + 2]]); }
+  const mean = A => A.reduce((m, p) => [m[0] + p[0] / N, m[1] + p[1] / N, m[2] + p[2] / N], [0, 0, 0]);
+  const mq = mean(Q), mc = mean(C);
+  const S = [[0,0,0],[0,0,0],[0,0,0]]; let qq = 0, cc = 0;
+  for (let i = 0; i < N; i++) {
+    const a = [Q[i][0] - mq[0], Q[i][1] - mq[1], Q[i][2] - mq[2]], b = [C[i][0] - mc[0], C[i][1] - mc[1], C[i][2] - mc[2]];
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) S[r][k] += a[r] * b[k];
+    qq += a[0] * a[0] + a[1] * a[1] + a[2] * a[2]; cc += b[0] * b[0] + b[1] * b[1] + b[2] * b[2];
+  }
+  const [[Sxx, Sxy, Sxz], [Syx, Syy, Syz], [Szx, Szy, Szz]] = S;
+  const [q0, q1, q2, q3] = jacobi4([
+    [Sxx + Syy + Szz, Syz - Szy, Szx - Sxz, Sxy - Syx],
+    [Syz - Szy, Sxx - Syy - Szz, Sxy + Syx, Szx + Sxz],
+    [Szx - Sxz, Sxy + Syx, -Sxx + Syy - Szz, Syz + Szy],
+    [Sxy - Syx, Szx + Sxz, Syz + Szy, -Sxx - Syy + Szz]]);
+  const R = [
+    [q0*q0 + q1*q1 - q2*q2 - q3*q3, 2*(q1*q2 - q0*q3), 2*(q1*q3 + q0*q2)],
+    [2*(q1*q2 + q0*q3), q0*q0 - q1*q1 + q2*q2 - q3*q3, 2*(q2*q3 - q0*q1)],
+    [2*(q1*q3 - q0*q2), 2*(q2*q3 + q0*q1), q0*q0 - q1*q1 - q2*q2 + q3*q3]];
+  const sc = Math.sqrt(cc / qq) * 100;   // canonical cm x 100, so the numbers look like pixels
+  return lm.map(p => {
+    const a = [p.x * w - mq[0], -p.y * h - mq[1], -p.z * w - mq[2]];
+    const x = R[0][0] * a[0] + R[0][1] * a[1] + R[0][2] * a[2], y = R[1][0] * a[0] + R[1][1] * a[1] + R[1][2] * a[2];
+    return { x: x * sc, y: -y * sc };
+  });
+}
+
+// midline anchored on forehead and nose bridge only, so a drooping mouth or shifted chin cannot pull it
+const MID_STABLE = [10, 151, 9, 8, 168, 6, 197, 195, 5];
 const regPairs = {};
 for (const [k, ids] of Object.entries(REG)) { const s = new Set(ids); regPairs[k] = PAIRS.filter(([a, b]) => s.has(a) || s.has(b)); }
 
@@ -46,7 +98,7 @@ function bs(res) {
 function geometry(lm, w, h) {
   const P = lm.map(p => [p.x * w, p.y * h]);
   // midline: PCA through midline points
-  const pts = MID.map(i => P[i]);
+  const pts = MID_STABLE.map(i => P[i]);
   const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
   let sxx = 0, syy = 0, sxy = 0;
   for (const p of pts) { const q = sub(p, c); sxx += q[0] * q[0]; syy += q[1] * q[1]; sxy += q[0] * q[1]; }
@@ -61,27 +113,53 @@ function geometry(lm, w, h) {
   return { P, c, u, n, refl, iod };
 }
 
+// Each feature: measured value (in % of eye width unless noted), the normal range, and points lost per unit beyond it
+const FEAT = {
+  mouthTilt:  { w: 3.0, ok: 1.5 },   // corner height difference
+  mouthShift: { w: 2.0, ok: 2.0 },   // corners' distance from midline differs
+  lipCenter:  { w: 3.0, ok: 1.5 },   // lip center off the midline
+  eyeHeight:  { w: 3.0, ok: 1.5 },   // one eye sits lower
+  eyeOpen:    { w: 0.5, ok: 12 },    // % difference in eye opening
+  brow:       { w: 1.5, ok: 2.5 },   // brow height above eye
+  nose:       { w: 2.0, ok: 2.0 },   // nostril wings' distance from midline differs
+  chin:       { w: 1.5, ok: 2.5 },   // chin off the midline
+  cheek:      { w: 1.5, ok: 3.0 }    // cheek contour width differs
+};
+const REGION_FEATS = { Brows: ['brow'], Eyes: ['eyeHeight', 'eyeOpen'], Cheeks: ['cheek'], Nose: ['nose'], Mouth: ['mouthTilt', 'mouthShift', 'lipCenter'], Jaw: ['chin'] };
+const penalty = (k, v) => Math.max(0, Math.abs(v) - FEAT[k].ok) * FEAT[k].w;
+
 function analyze(lm, w, h) {
-  const g = geometry(lm, w, h);
-  const { P, u, n, refl, iod } = g;
+  const g = geometry(lm, w, h);   // image space, for drawing
+  const fr = lm.length >= 468 && lm[0].z !== undefined ? geometry(frontalize(lm, w, h), 1, 1) : g;   // pose-corrected, for measuring
+  const { P, u, n, refl, iod } = fr;
   const dev = ([a, b]) => len(sub(P[a], refl(P[b]))) / iod;
-  const mean = arr => arr.reduce((s, p) => s + dev(p), 0) / arr.length;
-  const overallM = mean(PAIRS);
-  const regions = {};
-  for (const k of Object.keys(regPairs)) regions[k] = toScore(mean(regPairs[k]));
-  const down = i => dot(sub(P[i], g.c), u);   // larger = lower on the face
+  // 75th percentile, so a strongly uneven area is not averaged away by the many points that match
+  const p75 = arr => { const d = arr.map(dev).sort((x, y) => x - y); return d[Math.floor(d.length * 0.75)]; };
+  const down = i => dot(sub(P[i], fr.c), u);      // larger = lower on the face
+  const side = i => dot(sub(P[i], fr.c), n);      // + = toward the subject's left
   const pct = v => Math.round(v / iod * 1000) / 10;
   const f = {};
-  f.mouth = pct(down(61) - down(291));       // + = left corner higher
-  f.eyeTilt = Math.round(deg(Math.atan2(dot(sub(P[263], P[33]), u), dot(sub(P[263], P[33]), n))) * 10) / 10; // + = left eye lower
-  f.brow = pct((down(386) - down(334)) - (down(159) - down(105))); // + = left brow sits higher above its eye
+  f.mouthTilt = pct(down(61) - down(291));                 // + = left corner higher
+  f.mouthShift = pct(side(291) + side(61));                // + = left corner farther from midline
+  f.lipCenter = pct((side(0) + side(17) + side(13) + side(14)) / 4); // + = lips shifted to the left
+  const eyeY = (a, b) => (down(a) + down(b)) / 2;
+  f.eyeHeight = pct(eyeY(362, 263) - eyeY(133, 33));      // + = left eye lower
   const openL = down(374) - down(386), openR = down(145) - down(159);
   f.eyeOpen = Math.round((openL / Math.max(openR, 1e-6) - 1) * 100); // + = left eye more open
-  // chin offset from the line through forehead (10) and nose bridge (168)
-  const a = P[10], b = P[168], ab = sub(b, a), ln = len(ab), perp = [-ab[1] / ln, ab[0] / ln];
-  let co = dot(sub(P[152], a), perp); if (dot(perp, n) < 0) co = -co;
-  f.chin = pct(co);                           // + = chin toward the left
-  return { score: toScore(overallM), m: overallM, regions, f, g };
+  f.brow = pct((down(386) - down(334)) - (down(159) - down(105))); // + = left brow higher above its eye
+  f.nose = pct(side(327) + side(98));                      // + = left nostril wing farther out
+  f.chin = pct(side(152));                                 // + = chin toward the left
+  f.cheek = pct(side(454) + side(234));                    // + = left cheek wider
+  const meshM = p75(PAIRS);
+  let lost = Math.max(0, meshM - 0.02) * 300;
+  const regions = {};
+  for (const [k, feats] of Object.entries(REGION_FEATS)) {
+    const fl = feats.reduce((t, x) => t + penalty(x, f[x]), 0);
+    regions[k] = Math.max(0, Math.min(100, Math.round(100 - fl * 2 - Math.max(0, p75(regPairs[k]) - 0.02) * 400)));
+  }
+  for (const k of Object.keys(FEAT)) lost += penalty(k, f[k]);
+  const score = Math.max(0, Math.min(100, Math.round(100 - lost)));
+  return { score, m: meshM, regions, f, g };
 }
 
 function lighting(src, g) {
@@ -216,6 +294,7 @@ function showStage(cv, a) {
   const fx = (Math.min(...xs) + Math.max(...xs)) / 2, fy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const bw = Math.min(cv.width, (Math.max(...xs) - Math.min(...xs)) * 1.5), bh = Math.min(cv.height, bw * 4 / 3);
   const ox = Math.max(0, Math.min(cv.width - bw, fx - bw / 2)), oy = Math.max(0, Math.min(cv.height - bh, fy - bh / 2));
+  mirrors(cv, a.g, ox, oy, bw, bh);
   shot.width = Math.round(bw); shot.height = Math.round(bh);
   x = shot.getContext('2d');
   x.translate(-ox, -oy);
@@ -235,15 +314,41 @@ function showStage(cv, a) {
   say('');
 }
 
+// mirror composites: keep one half of the face and reflect it across the midline
+function mirrors(cv, g, ox, oy, bw, bh) {
+  const { c, n } = g, k = c[0] * n[0] + c[1] * n[1];
+  const S = Math.min(1, 480 / bw);
+  for (const [id, keep] of [['m-left', 1], ['m-right', -1]]) {
+    const m = $(id); m.width = Math.round(bw * S); m.height = Math.round(bh * S);
+    const x = m.getContext('2d');
+    x.setTransform(S, 0, 0, S, -ox * S, -oy * S);
+    x.drawImage(cv, 0, 0);
+    // clip to the half we replace: points with (p - c)·n having the opposite sign of `keep`
+    const far = 4 * Math.max(cv.width, cv.height), u = [-n[1], n[0]];
+    const e = [c[0] - keep * n[0] * far, c[1] - keep * n[1] * far];
+    x.save(); x.beginPath();
+    x.moveTo(c[0] + u[0] * far, c[1] + u[1] * far); x.lineTo(c[0] - u[0] * far, c[1] - u[1] * far);
+    x.lineTo(e[0] - u[0] * far, e[1] - u[1] * far); x.lineTo(e[0] + u[0] * far, e[1] + u[1] * far); x.closePath(); x.clip();
+    // reflection across the line (p - c)·n = 0, composed with the view transform
+    x.transform(1 - 2 * n[0] * n[0], -2 * n[0] * n[1], -2 * n[0] * n[1], 1 - 2 * n[1] * n[1], 2 * k * n[0], 2 * k * n[1]);
+    x.drawImage(cv, 0, 0);
+    x.restore();
+  }
+}
+
 function describe(f) {
   const out = [];
-  const side = v => v > 0 ? 'left' : 'right';
-  const other = v => v > 0 ? 'right' : 'left';
-  if (Math.abs(f.mouth) >= 1.5) out.push([Math.abs(f.mouth), `Your ${side(f.mouth)} mouth corner sits higher than your ${other(f.mouth)}, by ${Math.abs(f.mouth)}% of eye width.`]);
-  if (Math.abs(f.eyeTilt) >= 1.5) out.push([Math.abs(f.eyeTilt) * 1.2, `Your eye line tilts ${Math.abs(f.eyeTilt)}°, with your ${f.eyeTilt > 0 ? 'left' : 'right'} eye lower.`]);
-  if (Math.abs(f.brow) >= 2) out.push([Math.abs(f.brow), `Your ${side(f.brow)} brow sits higher above its eye, by ${Math.abs(f.brow)}% of eye width.`]);
-  if (Math.abs(f.eyeOpen) >= 12) out.push([Math.abs(f.eyeOpen) / 4, `Your ${side(f.eyeOpen)} eye is open about ${Math.abs(f.eyeOpen)}% wider than your ${other(f.eyeOpen)}.`]);
-  if (Math.abs(f.chin) >= 2) out.push([Math.abs(f.chin), `Your chin sits ${Math.abs(f.chin)}% of eye width toward your ${side(f.chin)}.`]);
+  const L = v => v > 0 ? 'left' : 'right', R = v => v > 0 ? 'right' : 'left', A = Math.abs;
+  const add = (k, text) => { const p = penalty(k, f[k]); if (p > 0) out.push([p, text]); };
+  add('mouthTilt', `Your ${L(f.mouthTilt)} mouth corner sits higher than your ${R(f.mouthTilt)}, by ${A(f.mouthTilt)}% of eye width.`);
+  add('mouthShift', `Your ${L(f.mouthShift)} mouth corner reaches farther from the center line, by ${A(f.mouthShift)}% of eye width.`);
+  add('lipCenter', `The center of your lips sits ${A(f.lipCenter)}% of eye width toward your ${L(f.lipCenter)}.`);
+  add('eyeHeight', `Your ${L(f.eyeHeight)} eye sits lower than your ${R(f.eyeHeight)}, by ${A(f.eyeHeight)}% of eye width.`);
+  add('eyeOpen', `Your ${L(f.eyeOpen)} eye is open about ${A(f.eyeOpen)}% wider than your ${R(f.eyeOpen)}.`);
+  add('brow', `Your ${L(f.brow)} brow sits higher above its eye, by ${A(f.brow)}% of eye width.`);
+  add('nose', `Your ${L(f.nose)} nostril wing sits farther from the center line, by ${A(f.nose)}% of eye width.`);
+  add('chin', `Your chin sits ${A(f.chin)}% of eye width toward your ${L(f.chin)}.`);
+  add('cheek', `Your ${L(f.cheek)} cheek outline is wider, by ${A(f.cheek)}% of eye width.`);
   out.sort((p, q) => q[0] - p[0]);
   return out.length ? out.map(o => o[1]) : ['No single feature stands out. Left and right line up closely.'];
 }
@@ -316,8 +421,8 @@ $('b-live').addEventListener('click', async () => {
           else {
             collecting.push(lm.map(p => ({ x: p.x, y: p.y, z: p.z })));
             say('Measuring…');
-            if (collecting.length >= 5) {
-              const avg = collecting[0].map((_, i) => ({ x: collecting.reduce((s, f) => s + f[i].x, 0) / 5, y: collecting.reduce((s, f) => s + f[i].y, 0) / 5, z: 0 }));
+            if (collecting.length >= 10) {
+              const K = collecting.length, avg = collecting[0].map((_, i) => ({ x: collecting.reduce((s, f) => s + f[i].x, 0) / K, y: collecting.reduce((s, f) => s + f[i].y, 0) / K, z: collecting.reduce((s, f) => s + f[i].z, 0) / K }));
               const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(video, 0, 0);
               stopLive(); $('b-live').textContent = 'Use live camera';
               finish(cv, res, avg);
