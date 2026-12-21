@@ -119,7 +119,7 @@ const FEAT = {
   mouthShift: { w: 2.0, ok: 2.0 },   // corners' distance from midline differs
   lipCenter:  { w: 3.0, ok: 1.5 },   // lip center off the midline
   eyeHeight:  { w: 3.0, ok: 1.5 },   // one eye sits lower
-  eyeOpen:    { w: 0.5, ok: 12 },    // % difference in eye opening
+  eyeOpen:    { w: 1.2, ok: 10 },    // % difference in eye opening
   brow:       { w: 1.5, ok: 2.5 },   // brow height above eye
   nose:       { w: 2.0, ok: 2.0 },   // nostril wings' distance from midline differs
   chin:       { w: 1.5, ok: 2.5 },   // chin off the midline
