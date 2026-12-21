@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face symmetry check</title>
+<meta name="claude:search" content="A phone prototype that measures how symmetric a face is from a guided selfie. Take or pick a photo, see an overall score, region bars for brows, eyes, cheeks, nose, mouth and jaw, and plain findings such as which mouth corner sits higher. Scans can be saved to a private history to track change over time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f4f4f4,#191919);--red:light-dark(#e4002b,#ff4d62);--ok:light-dark(#1d7a46,#5cc98a);--warn:light-dark(#b25b00,#f0a24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header{border-top:6px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h1{font-size:34px;line-height:1.05;margin:0;font-stretch:112%;font-weight:800}
+h2{font-size:20px;margin:28px 0 8px;font-stretch:112%;font-weight:800}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;color:var(--mute);font:inherit;font-size:15px;padding:10px 8px;min-height:44px;cursor:pointer}
+nav button[aria-current=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--red)}
+.stage{position:relative;margin:16px auto 0;width:min(100%,calc(66vh * 3 / 4));background:var(--soft);border-radius:4px;overflow:hidden;aspect-ratio:3/4;display:grid;place-items:center}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video{transform:scaleX(-1)}
+.stage svg.guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .msg{position:absolute;left:12px;right:12px;bottom:12px;background:light-dark(rgba(255,255,255,.92),rgba(14,14,14,.88));padding:10px 12px;border-radius:4px;font-weight:600;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{flex:1 1 150px;min-height:48px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:8px 14px}
+.btn.alt{background:none;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,nav button:focus-visible,label.toggle:focus-within{outline:3px solid var(--red);outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+ol.tips{padding-left:20px;margin:8px 0}
+ol.tips li{margin:2px 0}
+label.toggle{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+label.toggle input{width:20px;height:20px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end;margin-top:20px;border-top:2px solid var(--ink);padding-top:12px}
+.score .num{font-size:88px;line-height:.9;font-weight:800;font-stretch:112%}
+.score .num small{font-size:22px;color:var(--mute);font-weight:600}
+.bars{margin-top:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bar .track{height:10px;background:var(--soft);border-radius:2px;overflow:hidden}
+.bar .fill{height:100%;background:var(--ink)}
+.bar.low .fill{background:var(--red)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.chk{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px}
+.chk .i{font-weight:800}
+.chk.ok .i{color:var(--ok)}.chk.bad .i{color:var(--warn)}
+.banner{margin-top:12px;padding:10px 12px;border-left:6px solid var(--warn);background:var(--soft)}
+.hist{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist img,.hist .ph{width:56px;height:56px;object-fit:cover;border-radius:4px;background:var(--soft)}
+.hist .big{font-size:28px;font-weight:800;font-stretch:112%}
+.trend{display:flex;align-items:flex-end;gap:3px;height:80px;margin-top:8px;border-bottom:2px solid var(--ink)}
+.trend span{flex:1 1 0;background:var(--ink);min-height:2px}
+.trend span:last-child{background:var(--red)}
+.load{margin-top:12px}
+progress{width:100%;height:8px;accent-color:var(--red)}
+.hide{display:none!important}
+button.link{background:none;border:0;color:var(--red);font:inherit;font-weight:600;padding:10px 0;min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Symmetry</h1>
+    <nav aria-label="Views">
+      <button id="nav-scan" aria-current="true">Scan</button>
+      <button id="nav-hist" aria-current="false">History</button>
+    </nav>
+  </header>
+
+  <section id="v-scan">
+    <div class="stage" id="stage">
+      <svg class="guide" viewBox="0 0 300 400" aria-hidden="true">
+        <ellipse id="oval" cx="150" cy="185" rx="92" ry="124" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 6" opacity=".7"/>
+        <line x1="150" y1="50" x2="150" y2="320" stroke="currentColor" stroke-width="1" opacity=".35"/>
+        <line x1="70" y1="160" x2="230" y2="160" stroke="currentColor" stroke-width="1" opacity=".35"/>
+      </svg>
+      <video id="video" playsinline muted class="hide"></video>
+      <canvas id="shot" class="hide"></canvas>
+      <div class="msg" id="msg">Loading the face model…</div>
+    </div>
+    <div class="load" id="loadbox"><progress id="prog" max="1" value="0"></progress><div class="small mute" id="progtxt">Downloading about 20 MB the first time</div></div>
+
+    <div class="btns" id="capbtns">
+      <button class="btn" id="b-live" disabled>Use live camera</button>
+      <label class="btn" id="b-take" for="f-take" role="button" tabindex="0" aria-disabled="true" style="display:grid;place-items:center">Take a selfie</label>
+      <input type="file" id="f-take" accept="image/*" capture="user">
+      <label class="btn alt" id="b-pick" for="f-pick" role="button" tabindex="0" aria-disabled="true" style="display:grid;place-items:center">Choose a photo</label>
+      <input type="file" id="f-pick" accept="image/*">
+    </div>
+
+    <div id="tips">
+      <h2>For a fair score</h2>
+      <ol class="tips">
+        <li>Hold the phone at eye level, at arm's length, face straight on.</li>
+        <li>Face a window or lamp so both cheeks are lit evenly.</li>
+        <li>Relaxed face: lips closed, no smile, eyes open.</li>
+        <li>Glasses off, hair back from the brows.</li>
+      </ol>
+      <label class="toggle"><input type="checkbox" id="mirror"> My saved selfies are mirrored (left and right swapped)</label>
+      <p class="small mute">Photos are analysed on this phone and are not uploaded. Only the scores are saved, plus a small thumbnail kept in this browser.</p>
+    </div>
+
+    <div id="result" class="hide">
+      <div class="score">
+        <div class="num" id="r-score">0<small>/100</small></div>
+        <div><div style="font-weight:700" id="r-head"></div><div class="small mute" id="r-sub"></div></div>
+      </div>
+      <div class="banner hide" id="r-warn"></div>
+      <h2>By region</h2>
+      <div class="bars" id="r-bars"></div>
+      <h2>What stands out</h2>
+      <ul class="list" id="r-find"></ul>
+      <h2>Photo check</h2>
+      <ul class="list" id="r-chk"></ul>
+      <div class="btns">
+        <button class="btn" id="b-save">Save to history</button>
+        <button class="btn alt" id="b-again">Scan again</button>
+      </div>
+      <p class="small mute">Prototype scoring: 100 means the left and right landmarks mirror each other exactly. The scale is not yet calibrated, so compare your own scans over time rather than with other people. This is not a medical assessment.</p>
+    </div>
+  </section>
+
+  <section id="v-hist" class="hide">
+    <h2>Score over time</h2>
+    <div class="trend" id="h-trend"></div>
+    <p class="small mute" id="h-note"></p>
+    <div id="h-list"></div>
+    <button class="link" id="b-clear">Delete all saved scans</button>
+    <div class="banner hide" id="h-confirm">Delete every saved scan? <button class="link" id="b-clear-yes">Yes, delete</button> <button class="link" id="b-clear-no">Keep them</button></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
