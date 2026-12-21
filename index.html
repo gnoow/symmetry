@@ -144,8 +144,19 @@ button.link{background:none;border:0;color:var(--red);font:inherit;font-weight:6
     <button class="link" id="b-clear">Delete all saved scans</button>
     <div class="banner hide" id="h-confirm">Delete every saved scan? <button class="link" id="b-clear-yes">Yes, delete</button> <button class="link" id="b-clear-no">Keep them</button></div>
   </section>
-  <p class="small mute" style="margin-top:32px">Version 3 · scoring updated Dec 20, 8:25 PM</p>
+  <p class="small mute" style="margin-top:32px" id="ver">Version 4</p>
 </main>
-<script type="module" src="app.js?v=3"></script>
+<script>
+// Always run the newest version: version.txt is fetched past every cache; if this page is older, reopen it fresh.
+{
+  const mine = '4';
+  const go = v => { document.getElementById('ver').textContent = 'Version ' + v; const m = document.createElement('script'); m.type = 'module'; m.src = 'app.js?v=' + encodeURIComponent(v); document.body.appendChild(m); };
+  fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : mine).then(t => {
+    const v = t.trim() || mine;
+    if (v !== mine && new URLSearchParams(location.search).get('v') !== v) { location.replace(location.pathname + '?v=' + encodeURIComponent(v)); return; }
+    go(v);
+  }).catch(() => go(mine));
+}
+</script>
 </body>
 </html>
