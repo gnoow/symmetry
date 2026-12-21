@@ -264,11 +264,27 @@ async function onFile(e) {
     const cv = await decode(file);
     await setMode('IMAGE');
     const res = landmarker.detect(cv);
-    finish(cv, res, res.faceLandmarks?.[0]);
+    finish(cv, res, steadyLandmarks(cv, res));
   } catch (err) { say('Could not read that photo. Try another one.'); console.error(err); }
 }
 $('f-take').addEventListener('change', onFile);
 $('f-pick').addEventListener('change', onFile);
+
+// One photo still gives slightly different points at different sizes. Measure it at several sizes, plus a few
+// small shifts, and average, so the same photo gives the same score however the phone saved it.
+function steadyLandmarks(cv, res) {
+  const first = res.faceLandmarks?.[0]; if (!first) return first;
+  const sets = [first];
+  for (const [sc, dx, dy] of [[0.75, 0, 0], [0.56, 0, 0], [0.9, 7, 0], [0.9, 0, 7], [0.66, 5, 5]]) {
+    const c = document.createElement('canvas'); c.width = Math.round(cv.width * sc) + dx; c.height = Math.round(cv.height * sc) + dy;
+    const x = c.getContext('2d'); x.fillStyle = '#808080'; x.fillRect(0, 0, c.width, c.height); x.drawImage(cv, dx, dy, c.width - dx, c.height - dy);
+    const r = landmarker.detect(c).faceLandmarks?.[0]; if (!r) continue;
+    // back to the full photo's 0..1 coordinates
+    sets.push(r.map(p => ({ x: (p.x * c.width - dx) / (c.width - dx), y: (p.y * c.height - dy) / (c.height - dy), z: p.z * c.width / (c.width - dx) })));
+  }
+  const K = sets.length;
+  return first.map((_, i) => ({ x: sets.reduce((t, f) => t + f[i].x, 0) / K, y: sets.reduce((t, f) => t + f[i].y, 0) / K, z: sets.reduce((t, f) => t + f[i].z, 0) / K }));
+}
 
 function finish(cv, res, lm) {
   if (!lm) { say('No face found. Try again with your whole face in the frame and good light.'); showStage(cv, null); return; }

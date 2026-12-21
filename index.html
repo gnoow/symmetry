@@ -144,12 +144,12 @@ button.link{background:none;border:0;color:var(--red);font:inherit;font-weight:6
     <button class="link" id="b-clear">Delete all saved scans</button>
     <div class="banner hide" id="h-confirm">Delete every saved scan? <button class="link" id="b-clear-yes">Yes, delete</button> <button class="link" id="b-clear-no">Keep them</button></div>
   </section>
-  <p class="small mute" style="margin-top:32px" id="ver">Version 4</p>
+  <p class="small mute" style="margin-top:32px" id="ver">Version 5</p>
 </main>
 <script>
 // Always run the newest version: version.txt is fetched past every cache; if this page is older, reopen it fresh.
 {
-  const mine = '4';
+  const mine = '5';
   const go = v => { document.getElementById('ver').textContent = 'Version ' + v; const m = document.createElement('script'); m.type = 'module'; m.src = 'app.js?v=' + encodeURIComponent(v); document.body.appendChild(m); };
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : mine).then(t => {
     const v = t.trim() || mine;
